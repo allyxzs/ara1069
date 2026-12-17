@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: |
+          chmod +x bin/ara1069
+          ./bin/ara1069 --version
+          node --test tests/*.test.ts
+      - name: Deterministic demo and example simulation
+        run: |
+          ./bin/ara1069 demo
+          ./bin/ara1069 simulate exemplo/cenario.json
+      - name: Deterministic chart
+        run: |
+          ./bin/ara1069 grafico > /tmp/ara1069-grafico.svg
+          diff assets/grafico.svg /tmp/ara1069-grafico.svg
