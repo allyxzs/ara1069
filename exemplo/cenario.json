@@ -1,0 +1,13 @@
+{
+  "name": "Fictional line 1069 — morning peak experiment",
+  "frequencyPerHour": 7.5,
+  "fare": 4.0,
+  "fleetVehicles": 14,
+  "vehicleCapacity": 80,
+  "baseDemandPerHour": 420,
+  "referenceFare": 4.5,
+  "referenceFrequency": 6,
+  "operatingCostPerVehicleHour": 180,
+  "serviceHoursPerDay": 18,
+  "cycleHours": 1.5
+}
